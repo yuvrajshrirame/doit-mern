@@ -17,6 +17,7 @@ import CompletionTrend from './analytics/CompletionTrend';
 import DayOfWeekChart from './analytics/DayOfWeekChart';
 import MonthlyOverview from './analytics/MonthlyOverview';
 import HabitPerformanceTable from './analytics/HabitPerformanceTable';
+import StreakTimeline from './analytics/StreakTimeline';
 
 const StatsView = ({ habits }) => {
   // Chart colors aligned with CATEGORY_COLORS
@@ -204,7 +205,15 @@ const StatsView = ({ habits }) => {
         </motion.section>
       )}
 
-      {/* ── Section 6: Streak leaderboard ── */}
+      {/* ── Section 6: Streak Timeline ── */}
+      {habits.length > 0 && (
+        <motion.section variants={itemVariants}>
+          <SectionHeader icon={Flame} label="Streak Timeline" />
+          <StreakTimeline habits={habits} />
+        </motion.section>
+      )}
+
+      {/* ── Section 7: Streak leaderboard ── */}
       <motion.section variants={itemVariants}>
         <SectionHeader icon={Trophy} label="Streak Leaderboard" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
