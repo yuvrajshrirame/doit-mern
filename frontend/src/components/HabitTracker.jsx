@@ -338,8 +338,8 @@ export default function HabitTracker() {
 
           {/* Nav tabs */}
           <div className="flex items-center gap-1 bg-background/50 p-1 rounded-xl border border-border">
-            <button onClick={() => setView('dashboard')} className={cn('px-4 py-1.5 rounded-lg text-sm font-semibold transition-all', view === 'dashboard' ? 'shadow-sm' : 'text-foreground/60 hover:text-foreground')} style={view === 'dashboard' ? { background: '#0f172a', color: '#fff' } : {}}>Habits</button>
-            <button onClick={() => setView('stats')}     className={cn('px-4 py-1.5 rounded-lg text-sm font-semibold transition-all', view === 'stats'     ? 'shadow-sm' : 'text-foreground/60 hover:text-foreground')} style={view === 'stats'     ? { background: '#0f172a', color: '#fff' } : {}}>Stats</button>
+            <button onClick={() => setView('dashboard')} className={cn('px-4 py-1.5 rounded-lg text-sm font-semibold transition-all', view === 'dashboard' ? 'bg-foreground text-background shadow-sm' : 'text-foreground/60 hover:text-foreground')}>Habits</button>
+            <button onClick={() => setView('stats')}     className={cn('px-4 py-1.5 rounded-lg text-sm font-semibold transition-all', view === 'stats'     ? 'bg-foreground text-background shadow-sm' : 'text-foreground/60 hover:text-foreground')}>Stats</button>
           </div>
 
           {/* Right controls */}
