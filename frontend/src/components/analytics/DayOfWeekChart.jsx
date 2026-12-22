@@ -14,15 +14,15 @@ const CustomTooltip = ({ active, payload, label }) => {
   );
 };
 
-const DayOfWeekChart = ({ habits }) => {
+const DayOfWeekChart = ({ habits, rangeDays = 90 }) => {
   const { data, bestDay } = useMemo(() => {
     const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const totals = Array(7).fill(0);
     const counts = Array(7).fill(0);
 
-    // Look back 90 days
+    // Look back rangeDays
     const today = new Date();
-    for (let i = 0; i < 90; i++) {
+    for (let i = 0; i < Math.min(rangeDays, 365); i++) {
       const d = new Date(today);
       d.setDate(d.getDate() - i);
       const dow = d.getDay();

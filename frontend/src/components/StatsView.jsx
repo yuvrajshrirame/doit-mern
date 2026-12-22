@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   BarChart, Bar, PieChart, Pie, Cell,
@@ -18,8 +18,10 @@ import DayOfWeekChart from './analytics/DayOfWeekChart';
 import MonthlyOverview from './analytics/MonthlyOverview';
 import HabitPerformanceTable from './analytics/HabitPerformanceTable';
 import StreakTimeline from './analytics/StreakTimeline';
+import DateRangeFilter from './analytics/DateRangeFilter';
 
 const StatsView = ({ habits }) => {
+  const [rangeDays, setRangeDays] = useState(30);
   // Chart colors aligned with CATEGORY_COLORS
   const chartColors = Object.values(CATEGORY_COLORS);
 
@@ -92,10 +94,13 @@ const StatsView = ({ habits }) => {
 
       {/* ── Section 2: Trend & Patterns ── */}
       <motion.section variants={itemVariants}>
-        <SectionHeader icon={Activity} label="Trends & Patterns" />
+        <div className="flex items-center justify-between mb-4">
+          <SectionHeader icon={Activity} label="Trends & Patterns" noMargin />
+          <DateRangeFilter value={rangeDays} onChange={setRangeDays} />
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <CompletionTrend habits={habits} />
-          <DayOfWeekChart habits={habits} />
+          <CompletionTrend habits={habits} rangeDays={rangeDays} />
+          <DayOfWeekChart habits={habits} rangeDays={rangeDays} />
         </div>
       </motion.section>
 
@@ -274,8 +279,8 @@ const StatsView = ({ habits }) => {
 };
 
 // ── Shared section header ──────────────────────────────────────────────────
-const SectionHeader = ({ icon: Icon, label }) => (
-  <h3 className="text-sm font-bold text-foreground/60 uppercase tracking-widest mb-4 flex items-center gap-2">
+const SectionHeader = ({ icon: Icon, label, noMargin }) => (
+  <h3 className={cn("text-sm font-bold text-foreground/60 uppercase tracking-widest flex items-center gap-2", noMargin ? "" : "mb-4")}>
     <Icon size={16} className="text-foreground" />
     {label}
   </h3>

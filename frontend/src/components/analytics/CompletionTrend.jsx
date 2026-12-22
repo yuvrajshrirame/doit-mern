@@ -14,9 +14,9 @@ const CustomTooltip = ({ active, payload, label }) => {
   );
 };
 
-const CompletionTrend = ({ habits }) => {
+const CompletionTrend = ({ habits, rangeDays = 30 }) => {
   const { data, avg, trend } = useMemo(() => {
-    const days = 30;
+    const days = Math.min(rangeDays, 365);
     const result = [];
     const today = new Date();
 
@@ -50,8 +50,9 @@ const CompletionTrend = ({ habits }) => {
       : 0;
 
     // Compare last 7 days vs prior 7 days
-    const last7 = result.slice(-7).filter(d => d.total > 0);
-    const prev7 = result.slice(-14, -7).filter(d => d.total > 0);
+    const compareWindow = Math.min(7, Math.floor(days / 2));
+    const last7 = result.slice(-compareWindow).filter(d => d.total > 0);
+    const prev7 = result.slice(-compareWindow * 2, -compareWindow).filter(d => d.total > 0);
     const last7Avg = last7.length ? last7.reduce((s, d) => s + d.rate, 0) / last7.length : 0;
     const prev7Avg = prev7.length ? prev7.reduce((s, d) => s + d.rate, 0) / prev7.length : 0;
     const diff = last7Avg - prev7Avg;
