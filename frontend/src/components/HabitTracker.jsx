@@ -338,8 +338,8 @@ export default function HabitTracker() {
 
           {/* Nav tabs */}
           <div className="flex items-center gap-1 bg-background/50 p-1 rounded-xl border border-border">
-            <button onClick={() => setView('dashboard')} className={cn('px-4 py-1.5 rounded-lg text-sm font-semibold transition-all', view === 'dashboard' ? 'bg-foreground text-background shadow-sm' : 'text-foreground/60 hover:text-foreground')}>Habits</button>
-            <button onClick={() => setView('stats')}     className={cn('px-4 py-1.5 rounded-lg text-sm font-semibold transition-all', view === 'stats'     ? 'bg-foreground text-background shadow-sm' : 'text-foreground/60 hover:text-foreground')}>Stats</button>
+            <button onClick={() => setView('dashboard')} className={cn('px-4 py-1.5 rounded-lg text-sm font-semibold transition-all', view === 'dashboard' ? 'bg-white dark:bg-slate-700 text-foreground shadow-sm' : 'text-foreground/60 hover:text-foreground')}>Habits</button>
+            <button onClick={() => setView('stats')}     className={cn('px-4 py-1.5 rounded-lg text-sm font-semibold transition-all', view === 'stats'     ? 'bg-white dark:bg-slate-700 text-foreground shadow-sm' : 'text-foreground/60 hover:text-foreground')}>Stats</button>
           </div>
 
           {/* Right controls */}
@@ -457,7 +457,7 @@ export default function HabitTracker() {
                         title={`${tab.label} view (${tab.label[0]})`}
                         className={cn(
                           'p-2 rounded-lg transition-all',
-                          habitView === tab.id ? 'bg-foreground text-background shadow-sm' : 'text-foreground/50 hover:text-foreground hover:bg-foreground/8'
+                          habitView === tab.id ? 'bg-white dark:bg-slate-700 text-foreground shadow-sm' : 'text-foreground/50 hover:text-foreground hover:bg-foreground/8'
                         )}
                       >
                         <tab.icon size={15} />
@@ -466,8 +466,7 @@ export default function HabitTracker() {
                   </div>
                   <button
                     onClick={() => setModalState({ isOpen: true, mode: 'new' })}
-                    className="group flex items-center gap-2 px-5 py-3.5 rounded-xl font-bold hover:opacity-90 transition-all shadow-lg active:scale-95"
-                    style={{ background: '#0f172a', color: '#fff' }}
+                    className="group flex items-center gap-2 px-5 py-3.5 rounded-xl font-bold hover:opacity-90 transition-all shadow-lg active:scale-95 bg-sky-500 dark:bg-sky-500 text-white"
                     title="New Habit (N)"
                   >
                     <Plus size={20} className="group-hover:rotate-90 transition-transform duration-300" />
