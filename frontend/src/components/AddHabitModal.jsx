@@ -69,6 +69,14 @@ const AddHabitModal = ({ isOpen, mode, onClose, onRequestOpen, onAdd }) => {
     onClose();
   };
 
+  // Escape key closes the modal
+  useEffect(() => {
+    if (!isOpen || isMinimized) return;
+    const handler = (e) => { if (e.key === 'Escape') handleClose(); };
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  }, [isOpen, isMinimized]);
+
   const handleMinimize = () => {
     if (checkIsEmpty()) {
       handleClose();
@@ -174,7 +182,7 @@ const AddHabitModal = ({ isOpen, mode, onClose, onRequestOpen, onAdd }) => {
               transition={{ duration: 0.2 }}
               className="absolute inset-0"
               style={{ background: 'rgba(2,6,23,0.65)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}
-              onClick={handleMinimize}
+              onClick={handleClose}
             />
 
             {/* macOS Window */}
