@@ -155,14 +155,17 @@ export default function HabitTracker() {
   const [isAuthModalOpen, setIsAuthModalOpen]           = useState(false);
   const [isEditProfileModalOpen, setIsEditProfileModalOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen]               = useState(false);
+  const [isExportMenuOpen, setIsExportMenuOpen]           = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen]   = useState(false);
   const [isImportModalOpen, setIsImportModalOpen]         = useState(false);
   const [activeTimerHabit, setActiveTimerHabit]           = useState(null);
   const [confirmModal, setConfirmModal] = useState({ isOpen: false, habitId: null });
   const [activeDragId, setActiveDragId] = useState(null);
 
-  const userButtonRef = useRef(null);
-  const [menuPos, setMenuPos] = useState({ top: 0, right: 0 });
+  const userButtonRef   = useRef(null);
+  const exportButtonRef = useRef(null);
+  const [menuPos, setMenuPos]       = useState({ top: 0, right: 0 });
+  const [exportMenuPos, setExportMenuPos] = useState({ top: 0, right: 0 });
 
   const loading = authLoading || (user && habitsLoading);
 
@@ -355,17 +358,18 @@ export default function HabitTracker() {
             </button>
 
             {/* Export dropdown */}
-            <div className="relative group">
-              <button className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-foreground/70 hover:text-foreground hover:bg-foreground/5 transition-colors" title="Export / Import">
-                <Download size={16} />
-              </button>
-              <div className="absolute right-0 top-full mt-2 w-44 glass-card rounded-xl py-1.5 shadow-xl opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all z-50 border border-border">
-                <button onClick={() => handleExport('json')} className="w-full px-3 py-2 text-xs text-left font-medium hover:bg-foreground/8 flex items-center gap-2 text-foreground/80"><Download size={12} /> Export JSON</button>
-                <button onClick={() => handleExport('csv')}  className="w-full px-3 py-2 text-xs text-left font-medium hover:bg-foreground/8 flex items-center gap-2 text-foreground/80"><Download size={12} /> Export CSV</button>
-                <div className="h-px mx-2 my-1 bg-border" />
-                <button onClick={() => setIsImportModalOpen(true)} className="w-full px-3 py-2 text-xs text-left font-medium hover:bg-foreground/8 flex items-center gap-2 text-foreground/80"><Upload size={12} /> Import…</button>
-              </div>
-            </div>
+            <button
+              ref={exportButtonRef}
+              onClick={() => {
+                const r = exportButtonRef.current?.getBoundingClientRect();
+                if (r) setExportMenuPos({ top: r.bottom + 8, right: window.innerWidth - r.right });
+                setIsExportMenuOpen(p => !p);
+              }}
+              className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-foreground/70 hover:text-foreground hover:bg-foreground/5 transition-colors"
+              title="Export / Import"
+            >
+              <Download size={16} />
+            </button>
 
             {/* Theme toggle */}
             <button onClick={toggleTheme} className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-foreground/70 hover:text-foreground hover:bg-foreground/5 transition-colors">
@@ -420,6 +424,37 @@ export default function HabitTracker() {
                     <LogOut size={15} /> {user?.isAnonymous ? 'Leave Guest Mode' : 'Sign Out'}
                   </button>
                 </div>
+              </motion.div>
+            </>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
+
+      {/* ── Export menu portal ── */}
+      {createPortal(
+        <AnimatePresence>
+          {isExportMenuOpen && (
+            <>
+              <div className="fixed inset-0 z-[998]" onClick={() => setIsExportMenuOpen(false)} />
+              <motion.div
+                initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                transition={{ type: 'spring', bounce: 0.3, duration: 0.4 }}
+                style={{ position: 'fixed', top: exportMenuPos.top, right: exportMenuPos.right, zIndex: 999 }}
+                className="w-48 rounded-2xl py-2 overflow-hidden bg-[rgba(255,255,255,0.6)] dark:bg-[rgba(15,23,42,0.85)] backdrop-blur-[40px] border border-[rgba(255,255,255,0.5)] dark:border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.15)]"
+              >
+                <button onClick={() => { handleExport('json'); setIsExportMenuOpen(false); }} className="w-full text-left px-4 py-2.5 text-sm text-foreground hover:bg-black/5 dark:hover:bg-white/10 flex items-center gap-3 font-medium transition-colors rounded-xl mx-1" style={{width:'calc(100% - 8px)'}}>
+                  <Download size={15} /> Export JSON
+                </button>
+                <button onClick={() => { handleExport('csv'); setIsExportMenuOpen(false); }} className="w-full text-left px-4 py-2.5 text-sm text-foreground hover:bg-black/5 dark:hover:bg-white/10 flex items-center gap-3 font-medium transition-colors rounded-xl mx-1" style={{width:'calc(100% - 8px)'}}>
+                  <Download size={15} /> Export CSV
+                </button>
+                <div className="h-px mx-3 my-1 bg-black/10 dark:bg-white/10" />
+                <button onClick={() => { setIsImportModalOpen(true); setIsExportMenuOpen(false); }} className="w-full text-left px-4 py-2.5 text-sm text-foreground hover:bg-black/5 dark:hover:bg-white/10 flex items-center gap-3 font-medium transition-colors rounded-xl mx-1" style={{width:'calc(100% - 8px)'}}>
+                  <Upload size={15} /> Import…
+                </button>
               </motion.div>
             </>
           )}
