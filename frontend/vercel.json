@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/((?!assets|logo|vite|sw|workbox|manifest).*)", "destination": "/index.html" }
+  ]
+}
